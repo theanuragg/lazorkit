@@ -3,9 +3,9 @@
   "scripts": {
     "android": "expo run:android",
     "android:build": "expo prebuild -p android",
-    "build": "tsc --noEmit && npm run android:build",
+    "build": "node init && tsc --noEmit && npm run android:build",
     "ci": "tsc --noEmit && npm run lint:check && npm run fmt:check && npm run android:build",
-    "dev": "expo start",
+    "dev": "node init && expo start",
     "doctor": "npx -y expo-doctor@latest",
     "fmt": "prettier --write .",
     "fmt:check": "prettier --check .",
@@ -13,7 +13,7 @@
     "lint": "expo lint --fix",
     "lint:check": "expo lint",
     "reset-project": "node ./scripts/reset-project.js",
-    "start": "expo start",
+    "start": "node init && expo start",
     "web": "expo start --web"
   },
   "displayName": "Mobile Expo Boilerplate",
